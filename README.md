@@ -2,6 +2,8 @@
 
 A macOS Quick Look extension that previews the contents of folders and zip archives. Select a folder or a .zip in Finder, press **Space** (or **Cmd+Y**), and see what is inside without opening it.
 
+Built August 2026, open-sourced December 2026.
+
 ## Features
 
 - Quick Look previews for folders and zip archives
