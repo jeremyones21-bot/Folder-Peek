@@ -13,6 +13,7 @@ TARGET="arm64-apple-macos13.0"
 SIGN_ID="${SIGN_ID:--}"
 echo "==> Signing identity: $SIGN_ID"
 SIGN_ARG=(--sign "$SIGN_ID")
+if [ "$SIGN_ID" = "-" ]; then TS_ARG=(--timestamp=none); else TS_ARG=(--timestamp); fi
 
 rm -rf "$BUILD"
 mkdir -p "$BUILD"
@@ -46,9 +47,9 @@ mkdir -p "$APP/Contents/Resources"
 cp "$ROOT/tools/AppIcon.icns" "$APP/Contents/Resources/AppIcon.icns"
 
 echo "==> Signing (extension first, then app)"
-codesign --force --timestamp=none --options runtime \
+codesign --force "${TS_ARG[@]}" --options runtime \
   "${SIGN_ARG[@]}" --entitlements "$ROOT/Sources/QL/QL.entitlements" "$EXT"
-codesign --force --timestamp=none --options runtime \
+codesign --force "${TS_ARG[@]}" --options runtime \
   "${SIGN_ARG[@]}" --entitlements "$ROOT/Sources/App/App.entitlements" "$APP"
 
 echo "==> Verifying signatures"
