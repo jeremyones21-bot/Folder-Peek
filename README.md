@@ -13,6 +13,10 @@ Built August 2026, open-sourced December 2026.
 - Adjustable folder depth for list previews
 - Zip contents are read straight from the archive's central directory, so nothing is unpacked
 
+## Download
+
+Download [Folder-Peek-1.0.dmg](https://github.com/jeremyones21-bot/Folder-Peek/releases/latest/download/Folder-Peek-1.0.dmg), open it, and drag the app to Applications. It is signed with a Developer ID and notarized by Apple.
+
 ## Requirements
 
 - macOS 13 or later
